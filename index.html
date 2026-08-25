@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <base target="_top">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+            transition: background 0.5s ease;
+        }
+
+        /* Main Title Styling */
+        .main-title {
+            font-family: 'Fredoka One', cursive;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+            font-size: 3rem;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        /* Subtitle Role Heading Styling */
+        h2 {
+            font-family: 'Fredoka One', cursive;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+            font-size: 2rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #f7f9fc;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        /* Side-by-Side Container */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            /* Expanded to let multiple cards sit side-by-side */
+            display: flex;
+            flex-direction: row;
+            /* Positions items horizontally */
+            flex-wrap: wrap;
+            /* Automatically wraps cards to the next line if screen is narrow */
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .page {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        /* Re-oriented Candidate Card (Vertical Layout for Grids) */
+        .card {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            /* Vertically stacked inside the card */
+            align-items: center;
+            text-align: center;
+            width: 280px;
+            /* Fixed width to align uniformly side-by-side */
+            gap: 15px;
+            transition: transform 0.2s;
+            box-sizing: border-box;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .images-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-shrink: 0;
+            background: #f1f2f6;
+            padding: 10px;
+            border-radius: 20px;
+            width: 90%;
+            box-sizing: border-box;
+        }
+
+        .candidate-photo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .symbol-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            object-fit: contain;
+            background: white;
+            padding: 5px;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .name-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .candidate-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2d3436;
+            margin: 0;
+        }
+
+        .class-badge {
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 12px;
+            color: white;
+            text-transform: uppercase;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .badge-girls {
+            background-color: #fd79a8;
+        }
+
+        .badge-boys {
+            background-color: #0984e3;
+        }
+
+        .candidate-tagline {
+            font-size: 0.95rem;
+            color: #636e72;
+            margin: 0;
+            line-height: 1.4;
+            min-height: 40px;
+            /* Keeps card heights balanced */
+        }
+
+        .vote-btn {
+            background-color: #10ac84;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 25px;
+            cursor: pointer;
+            align-self: center;
+            /* Centered button layout */
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(16, 172, 132, 0.3);
+            width: 80%;
+        }
+
+        .vote-btn:hover {
+            background-color: #0ca57a;
+            transform: scale(1.05);
+        }
+
+        .thank-you-box {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 450px;
+            margin-top: 50px;
+        }
+
+        .thank-you-box h2 {
+            font-family: 'Fredoka One', cursive;
+            color: #2ecc71;
+            font-size: 2.8rem;
+            margin-top: 0;
+        }
+
+        .checkmark {
+            font-size: 5rem;
+            margin: 20px 0;
+            animation: pop 0.5s ease-out;
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(0);
+            }
+
+            80% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LIVE VOTING FORM PAGE -->
+    <div id="votingPage" class="page active">
+        <!-- Static Main Title -->
+        <h1 class="main-title">VVCMS Student Council Elections 2026-27</h1>
+        <!-- Dynamic Category Title -->
+        <h2 id="votingTitle">Head Girl Representative 👑</h2>
+        <p class="subtitle" id="votingSubtitle">Step 1: Cast your vote for the Head Girl Representative!</p>
+
+        <div class="container" id="candidatesList">
+            <p style="text-align:center; color:white;">Loading ballot details...</p>
+        </div>
+    </div>
+
+    <!-- THANK YOU FEEDBACK PAGE -->
+    <div id="thankYouPage" class="page">
+        <div class="thank-you-box">
+            <h2>Success!</h2>
+            <div class="checkmark">🌟🎈</div>
+            <p style="font-size: 1.3rem; color: #2d3436; font-weight: bold;">Both your votes have been counted!</p>
+            <p style="color: #b2bec3; font-size: 0.95rem;">Next student get ready... (5s)</p>
+        </div>
+    </div>
+
+    <script>
+        let currentCategory = "Girls";
+
+        window.onload = function () {
+            loadBallot("Girls");
+        };
+
+        function formatDriveUrl(url) {
+            if (!url) return 'https://via.placeholder.com/150';
+            if (url.includes('drive.google.com')) {
+                let parts = url.split('/d/');
+                if (parts.length > 1) {
+                    let fileId = parts[1].split('/')[0];
+                    return 'https://lh3.googleusercontent.com/d/' + fileId;
+                }
+            }
+            return url;
+        }
+
+        function loadBallot(category) {
+            currentCategory = category;
+
+            if (category === "Girls") {
+                document.body.style.background = "linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)";
+                document.getElementById('votingTitle').innerText = "Head Girl Representative 👑";
+                document.getElementById('votingSubtitle').innerText = "Step 1: Cast your vote for the Head Girl Representative!";
+            } else {
+                document.body.style.background = "linear-gradient(135deg, #74b9ff 0%, #a1c4fd 100%)";
+                document.getElementById('votingTitle').innerText = "Head Boy Representative 🚀";
+                document.getElementById('votingSubtitle').innerText = "Step 2: Now cast your vote for the Head Boy Representative!";
+            }
+
+            document.getElementById('candidatesList').innerHTML = '<p style="text-align:center; color:white;">Loading ballot details...</p>';
+            google.script.run.withSuccessHandler(renderCandidates).getCandidatesData(category);
+        }
+
+        function renderCandidates(candidates) {
+            const listContainer = document.getElementById('candidatesList');
+            listContainer.innerHTML = '';
+
+            if (candidates.length === 0) {
+                listContainer.innerHTML = '<p style="text-align:center; color:white;">No candidates found in this category.</p>';
+                return;
+            }
+
+            candidates.forEach(candidate => {
+                let formattedPhoto = formatDriveUrl(candidate.photo);
+                let formattedSymbol = formatDriveUrl(candidate.symbol);
+                let badgeClass = currentCategory === "Girls" ? "badge-girls" : "badge-boys";
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+          <div class="images-wrapper">
+            <img src="${formattedPhoto}" class="candidate-photo" alt="Photo">
+            <img src="${formattedSymbol}" class="symbol-photo" alt="Symbol">
+          </div>
+          <div class="info-container">
+            <div class="name-wrapper">
+              <h3 class="candidate-name">${candidate.name}</h3>
+              <span class="class-badge ${badgeClass}">${candidate.classGrade || 'N/A'}</span>
+            </div>
+            <p class="candidate-tagline">${candidate.tagline}</p>
+            <button class="vote-btn" onclick="submitVote('${candidate.name}')">Vote ✋</button>
+          </div>
+        `;
+                listContainer.appendChild(card);
+            });
+        }
+
+        function submitVote(name) {
+            const buttons = document.querySelectorAll('.vote-btn');
+            buttons.forEach(btn => btn.disabled = true);
+            google.script.run.withSuccessHandler(handleVoteSuccess).castVote(currentCategory, name);
+        }
+
+        function handleVoteSuccess() {
+            if (currentCategory === "Girls") {
+                loadBallot("Boys");
+            } else {
+                showThankYouPage();
+            }
+        }
+
+        function showThankYouPage() {
+            document.getElementById('votingPage').classList.remove('active');
+            document.getElementById('thankYouPage').classList.add('active');
+            document.body.style.background = "linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)";
+
+            setTimeout(function () {
+                document.getElementById('thankYouPage').classList.remove('active');
+                document.getElementById('votingPage').classList.add('active');
+                loadBallot("Girls");
+            }, 5000);
+        }
+    </script>
+</body>
+
+</html>
